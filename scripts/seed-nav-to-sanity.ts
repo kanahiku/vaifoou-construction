@@ -5,6 +5,7 @@
  *   npm run seed:nav -- --write   # create / fill EMPTY fields only (the footer background image is kept)
  */
 import { createClient } from '@sanity/client';
+import { vaifoouSanityProjectId } from './lib/sanity-project';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { navigationData } from '../src/data/navigation';
 
@@ -15,7 +16,7 @@ if (!token) {
   process.exit(1);
 }
 const client = createClient({
-  projectId: process.env.SANITY_PROJECT_ID ?? '2481svtr',
+  projectId: vaifoouSanityProjectId(process.env.SANITY_PROJECT_ID),
   dataset: process.env.SANITY_DATASET ?? 'production',
   apiVersion: '2026-09-15',
   useCdn: false,

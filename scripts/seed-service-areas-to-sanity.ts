@@ -11,6 +11,7 @@
  *   (a deterministic pick from the four service-category project photos), so pages look the same.
  */
 import { createClient } from '@sanity/client';
+import { vaifoouSanityProjectId } from './lib/sanity-project';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const write = process.argv.includes('--write');
@@ -20,7 +21,7 @@ if (!token) {
   process.exit(1);
 }
 const client = createClient({
-  projectId: process.env.SANITY_PROJECT_ID ?? '2481svtr',
+  projectId: vaifoouSanityProjectId(process.env.SANITY_PROJECT_ID),
   dataset: process.env.SANITY_DATASET ?? 'production',
   apiVersion: '2026-09-15',
   useCdn: false,

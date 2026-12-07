@@ -5,12 +5,13 @@ import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemas';
 import { structure, singletonTypes } from './structure';
 import { withSlugRedirect } from './lib/slugRedirect';
+import { vaifoouSanityProjectId } from './lib/project';
 
 export default defineConfig({
   name: 'vaifoou-construction',
   title: 'Vaifoou Construction',
 
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID ?? '2481svtr',
+  projectId: vaifoouSanityProjectId(process.env.SANITY_STUDIO_PROJECT_ID),
   dataset: process.env.SANITY_STUDIO_DATASET ?? 'production',
 
   plugins: [

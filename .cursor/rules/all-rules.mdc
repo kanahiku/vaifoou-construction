@@ -53,10 +53,10 @@ alwaysApply: true
 17. No extra certs unless needed
 
 ## Backups (18-21)
-18. (removed)
-19. Rollback: Vercel Instant or redeploy a previous deployment
-20. Sanity export: weekly, before schema changes, on release
-21. Single S3 bucket for backups
+18. Tag releases: release/YYYY-MM-DD or v1.x.x
+19. Rollback: Vercel Instant Rollback or redeploy a tag
+20. Sanity export: weekly via GitHub Actions, before schema changes, on release. Locked to project 2481svtr and S3 folder vaifoou-construction/
+21. ONE S3 bucket for backups. Retention: 4 weekly + 6 monthly
 
 ## SEO (22-35)
 22. Shared components: build once, reuse everywhere

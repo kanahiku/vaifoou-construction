@@ -9,9 +9,10 @@
  */
 
 import { createClient } from '@sanity/client';
+import { vaifoouSanityProjectId } from './lib/sanity-project';
 
 const client = createClient({
-  projectId: process.env.SANITY_PROJECT_ID ?? '2481svtr',
+  projectId: vaifoouSanityProjectId(process.env.SANITY_PROJECT_ID),
   dataset: process.env.SANITY_DATASET ?? 'production',
   apiVersion: '2026-09-15',
   useCdn: false,
@@ -381,12 +382,12 @@ const blogPost = {
 
 // ── Upsert ─────────────────────────────────────────────────────────────────
 console.log(`\nUpserting blog post: "${blogPost.title}"`);
-console.log(`  → Sanity project: ${process.env.SANITY_PROJECT_ID ?? '2481svtr'} / ${process.env.SANITY_DATASET ?? 'production'}`);
+console.log(`  → Sanity project: ${vaifoouSanityProjectId(process.env.SANITY_PROJECT_ID)} / ${process.env.SANITY_DATASET ?? 'production'}`);
 
 try {
   const result = await client.createOrReplace(blogPost);
   console.log(`\n✅  Done! Document ID: ${result._id}`);
-  console.log(`   Preview at: https://${process.env.SANITY_PROJECT_ID ?? '2481svtr'}.sanity.studio`);
+  console.log(`   Preview at: https://${vaifoouSanityProjectId(process.env.SANITY_PROJECT_ID)}.sanity.studio`);
   console.log(`   Live URL:   https://vaifoouconstruction.com/blog/masonry-concrete-repair-guide-oahu/\n`);
 } catch (err) {
   console.error('\n❌  Seed failed:', err);

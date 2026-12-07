@@ -210,6 +210,15 @@ Copy `.env.example` → `.env`. Set the same keys on Vercel (Production + Previe
 | `YELP_API_KEY` | Optional | Empty skips Yelp reviews |
 | `YELP_BUSINESS_ID` | Optional | |
 | `YELP_REVIEWS_URL` | Optional | |
+| `AWS_ACCESS_KEY_ID` | Backup only | IAM key that can write `vaifoou-construction/*` in the shared bucket |
+| `AWS_SECRET_ACCESS_KEY` | Backup only | Never commit |
+| `S3_BUCKET` | Backup only | The ONE shared backup bucket |
+| `S3_REGION` | Backup only | Default `us-east-1` |
+| `S3_SITE` | Backup only | Must be `vaifoou-construction` (any other value is refused) |
+
+The project id is locked to `2481svtr` (`src/lib/sanity/project.ts`, `studio/lib/project.ts`, `scripts/lib/sanity-project.ts`). A different `SANITY_PROJECT_ID` or `SANITY_STUDIO_PROJECT_ID` fails the build on purpose.
+
+**Sanity backup:** `.github/workflows/sanity-backup.yml` runs every Sunday 02:00 UTC (and on demand). It skips cleanly unless the GitHub secrets `SANITY_PROJECT_ID`, `SANITY_API_TOKEN`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `S3_BUCKET` are set (optional: `SANITY_DATASET`, `S3_REGION`). Manual run: `npm run sanity:export -- --s3`. Retention (4 weekly + 6 monthly) is an S3 lifecycle rule; the workflow does not prune.
 
 **Never put `RESEND_API_KEY` or `TURNSTILE_SECRET` on Vercel.** Those belong on the Worker.
 

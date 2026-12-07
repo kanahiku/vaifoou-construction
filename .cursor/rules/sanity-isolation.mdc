@@ -1,0 +1,15 @@
+---
+description: Locks this repo to the Vaifoou Construction Sanity project.
+alwaysApply: true
+---
+
+# Sanity isolation
+
+Vaifoou Construction's only Sanity project is `2481svtr`. Dataset default is `production`. Studio hostname is `vaifoou-construction`. Backups go to the `vaifoou-construction/` folder of the shared S3 bucket.
+
+- Do not change `projectId`, dataset, or Studio config to point at another project.
+- Do not run `sanity` CLI, deploy, import, export, seed, or token commands against any project id other than `2481svtr`.
+- Do not copy another site's `.env`, `studio/.env`, or API token into this repo.
+- If `SANITY_PROJECT_ID` or `SANITY_STUDIO_PROJECT_ID` is set to anything except `2481svtr`, stop. The clients in `src/lib/sanity/project.ts`, `studio/lib/project.ts`, and `scripts/lib/sanity-project.ts` throw on purpose. Do not remove that check.
+- `scripts/sanity-export.ts` and `.github/workflows/sanity-backup.yml` refuse any other project and any S3 folder except `vaifoou-construction/`.
+- Tokens are read-only or editor for `2481svtr` only. Never reuse a token from another project.
